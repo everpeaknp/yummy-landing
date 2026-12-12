@@ -15,6 +15,7 @@ import {
 import { InlineHTMLContent } from '@/components/ui/HTMLContent'
 import { Icon } from '@/components/ui/Icon'
 import { PromoBanner } from '@/components/promo/PromoBanner'
+import { SnowCappedButton } from '@/components/christmas'
 import {
   normalPlans,
   enterprisePlan,
@@ -955,25 +956,33 @@ function PlanCard({
 
       {/* CTA Button - pinned to bottom */}
       <div className="mt-auto">
-        <a
-          href={plan.ctaHref}
-          className="block w-full py-3.5 px-6 rounded-xl font-bold text-center text-base transition-all duration-200 hover:scale-[1.02] hover:shadow-lg"
-          style={
-            plan.isPopular
-              ? {
-                  backgroundColor: '#ff6929',
-                  color: '#ffffff',
-                  border: '2px solid #ff6929',
-                }
-              : {
-                  backgroundColor: isDark ? '#ffffff' : '#0f172a',
-                  color: isDark ? '#0f172a' : '#ffffff',
-                  border: 'none',
-                }
-          }
-        >
-          {plan.ctaText}
-        </a>
+        {plan.isPopular ? (
+          <SnowCappedButton variant={2} fullWidth capHeight={26} bleedX={-3} liftRatio={0.6} syncHoverScale>
+            <a
+              href={plan.ctaHref}
+              className="block w-full py-3.5 px-6 rounded-xl font-bold text-center text-base transition-all duration-200 hover:scale-[1.02] hover:shadow-lg"
+              style={{
+                backgroundColor: '#ff6929',
+                color: '#ffffff',
+                border: '2px solid #ff6929',
+              }}
+            >
+              {plan.ctaText}
+            </a>
+          </SnowCappedButton>
+        ) : (
+          <a
+            href={plan.ctaHref}
+            className="block w-full py-3.5 px-6 rounded-xl font-bold text-center text-base transition-all duration-200 hover:scale-[1.02] hover:shadow-lg"
+            style={{
+              backgroundColor: isDark ? '#ffffff' : '#0f172a',
+              color: isDark ? '#0f172a' : '#ffffff',
+              border: 'none',
+            }}
+          >
+            {plan.ctaText}
+          </a>
+        )}
       </div>
     </motion.div>
   );
@@ -1037,16 +1046,20 @@ function EnterprisePlanCard({
             </p>
           </div>
         </div>
-        <a
-          href={apiEnterprisePlan?.ctaHref || enterprisePlan.ctaHref}
-          className="flex-shrink-0 inline-block py-3 px-8 rounded-xl font-bold text-center transition-all duration-200 hover:scale-[1.01] hover:shadow-md"
-          style={{
-            backgroundColor: isDark ? '#ffffff' : '#000000',
-            color: isDark ? '#000000' : '#ffffff',
-          }}
-        >
-          {apiEnterprisePlan?.ctaText || enterprisePlan.ctaText}
-        </a>
+        <div className="flex-shrink-0">
+          <SnowCappedButton variant={3} capHeight={23} bleedX={-2} liftRatio={0.6} syncHoverScale>
+            <a
+              href={apiEnterprisePlan?.ctaHref || enterprisePlan.ctaHref}
+              className="inline-block py-3 px-8 rounded-xl font-bold text-center transition-all duration-200 hover:scale-[1.01] hover:shadow-md"
+              style={{
+                backgroundColor: isDark ? '#ffffff' : '#000000',
+                color: isDark ? '#000000' : '#ffffff',
+              }}
+            >
+              {apiEnterprisePlan?.ctaText || enterprisePlan.ctaText}
+            </a>
+          </SnowCappedButton>
+        </div>
       </div>
 
       <div className="mt-6 text-sm md:text-base leading-relaxed max-w-3xl" style={{ color: isDark ? '#a3a3a3' : '#64748b' }}>

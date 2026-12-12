@@ -1,0 +1,29 @@
+/* Locally scoped Christmas Phase 3 ambient snowfall container */
+
+.snowfallLayer {
+  position: fixed;
+  /* Start directly below the 80px backdrop-blur-md navbar so 60 FPS snowfall
+     never invalidates and re-blurs the navbar backdrop every frame */
+  top: 80px;
+  left: 0;
+  right: 0;
+  height: calc(100% - 80px);
+  pointer-events: none;
+  user-select: none;
+  z-index: 30;
+  overflow: hidden;
+  contain: strict;
+}
+
+.snowfallCanvasHost {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.snowfallCanvasHost canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+}
