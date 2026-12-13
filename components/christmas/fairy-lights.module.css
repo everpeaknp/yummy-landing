@@ -1,0 +1,202 @@
+/* Locally scoped Christmas fairy lights styles (zero global CSS impact) */
+
+.lightsLayer {
+  position: fixed;
+  /* Anchored directly beneath the 80px fixed navbar so backdrop-blur is never invalidated */
+  top: 80px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+  /* Above ambient snowfall (30), below mobile menu drawer (40) and navbar/mega-menu (100) */
+  z-index: 35;
+  overflow: hidden;
+  contain: layout style paint;
+}
+
+.lightsSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Wire appearance */
+.wireDark {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.5);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wireLight {
+  fill: none;
+  stroke: rgba(71, 85, 105, 0.58);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wireSheenDark {
+  fill: none;
+  stroke: rgba(226, 232, 240, 0.18);
+  stroke-width: 0.55;
+  stroke-linecap: round;
+}
+
+.wireSheenLight {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 0.55;
+  stroke-linecap: round;
+}
+
+.anchorClipDark {
+  fill: #64748b;
+  opacity: 0.72;
+}
+
+.anchorClipLight {
+  fill: #475569;
+  opacity: 0.65;
+}
+
+/* Miniature socket styling */
+.socketDark {
+  fill: #334155;
+  stroke: rgba(148, 163, 184, 0.38);
+  stroke-width: 0.45;
+}
+
+.socketLight {
+  fill: #334155;
+  stroke: rgba(15, 23, 42, 0.45);
+  stroke-width: 0.45;
+}
+
+.socketHighlight {
+  stroke: rgba(226, 232, 240, 0.35);
+  stroke-width: 0.45;
+  stroke-linecap: round;
+}
+
+/* Theme-specific atmospheric halo ranges (opacity-only, zero blur filters) */
+.themeDark {
+  --halo-min: 0.28;
+  --halo-max: 0.62;
+  --wave-peak: 0.4;
+  --filament-min: 0.62;
+  --filament-max: 0.98;
+}
+
+.themeLight {
+  --halo-min: 0.14;
+  --halo-max: 0.34;
+  --wave-peak: 0.24;
+  --filament-min: 0.65;
+  --filament-max: 0.98;
+}
+
+/* Per-bulb independent gentle twinkle (compositor opacity-only) */
+.bulbHalo {
+  opacity: var(--halo-min);
+  animation-name: fairyHaloTwinkle;
+  animation-duration: var(--twinkle-dur, 4.5s);
+  animation-delay: var(--twinkle-delay, 0s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.bulbFilament {
+  opacity: var(--filament-min);
+  animation-name: fairyFilamentTwinkle;
+  animation-duration: var(--twinkle-dur, 4.5s);
+  animation-delay: var(--twinkle-delay, 0s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Occasional soft illumination wave traveling gently across neighboring bulbs */
+.bulbWave {
+  opacity: 0;
+  animation-name: fairySoftWave;
+  animation-duration: 11.5s;
+  animation-delay: var(--wave-delay, 0s);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Suspended cleanly when tab is hidden or element is outside viewport */
+.paused .bulbHalo,
+.paused .bulbFilament,
+.paused .bulbWave {
+  animation-play-state: paused !important;
+}
+
+/* Static illuminated mode for prefers-reduced-motion users */
+.staticMode .bulbHalo {
+  animation: none !important;
+  opacity: calc(var(--halo-max) * 0.72 * var(--base-bright, 0.9));
+}
+
+.staticMode .bulbFilament {
+  animation: none !important;
+  opacity: calc(var(--filament-max) * 0.85 * var(--base-bright, 0.9));
+}
+
+.staticMode .bulbWave {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+@keyframes fairyHaloTwinkle {
+  0%,
+  100% {
+    opacity: calc(var(--halo-min) * var(--base-bright, 0.9));
+  }
+  42% {
+    opacity: calc(var(--halo-max) * var(--base-bright, 0.9));
+  }
+  68% {
+    opacity: calc((var(--halo-min) + var(--halo-max)) * 0.45 * var(--base-bright, 0.9));
+  }
+}
+
+@keyframes fairyFilamentTwinkle {
+  0%,
+  100% {
+    opacity: calc(var(--filament-min) * var(--base-bright, 0.9));
+  }
+  42% {
+    opacity: calc(var(--filament-max) * var(--base-bright, 0.9));
+  }
+  68% {
+    opacity: calc((var(--filament-min) + var(--filament-max)) * 0.48 * var(--base-bright, 0.9));
+  }
+}
+
+/* Long quiet interval (~80%) punctuated by a soft, restrained luminance ripple */
+@keyframes fairySoftWave {
+  0%,
+  74%,
+  100% {
+    opacity: 0;
+  }
+  85% {
+    opacity: var(--wave-peak);
+  }
+  94% {
+    opacity: calc(var(--wave-peak) * 0.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulbHalo,
+  .bulbFilament,
+  .bulbWave {
+    animation: none !important;
+  }
+}

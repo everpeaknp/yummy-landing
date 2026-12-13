@@ -1,6 +1,7 @@
 export { CHRISTMAS_THEME_ACTIVE } from './config'
 export { ChristmasBellCursor } from './ChristmasBellCursor'
 export { ChristmasEffects } from './ChristmasEffects'
+export { ChristmasFairyLights } from './ChristmasFairyLights'
 export { ChristmasLoginHat } from './ChristmasLoginHat'
 export { ChristmasSnowfall } from './ChristmasSnowfall'
 export { NavbarSnowOverlay } from './NavbarSnowOverlay'

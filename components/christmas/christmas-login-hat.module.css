@@ -4,6 +4,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  overflow: visible;
 }
 
 .wrapperMobile {
@@ -11,6 +12,53 @@
   display: block;
   width: 100%;
   margin-top: auto;
+  overflow: visible;
+}
+
+/* Soft grounded contact shadow cast by the white fur brim onto the button's upper-right edge */
+.contactShadow {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 24;
+  display: block;
+  border-radius: 9999px;
+}
+
+.contactShadowDesktop {
+  width: 28px;
+  height: 5.5px;
+  top: 10px;
+  right: 0px;
+  transform: rotate(32deg);
+}
+
+.contactShadowMobile {
+  width: 34px;
+  height: 6px;
+  top: 8px;
+  right: 1px;
+  transform: rotate(22deg);
+}
+
+.contactShadowLight {
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(2, 6, 23, 0.52) 0%,
+    rgba(2, 6, 23, 0.2) 55%,
+    rgba(2, 6, 23, 0) 100%
+  );
+  filter: blur(1.6px);
+}
+
+.contactShadowDark {
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(15, 23, 42, 0.34) 0%,
+    rgba(15, 23, 42, 0.14) 55%,
+    rgba(15, 23, 42, 0) 100%
+  );
+  filter: blur(1.6px);
 }
 
 .hatAnchor {
@@ -22,21 +70,21 @@
   transform-origin: center bottom;
 }
 
-/* Desktop & Tablet pill Login button (86x40, rounded-full) */
+/* Desktop & Tablet pill Login button (~87x40, rounded-full) */
 .hatDesktop {
-  width: 27px;
-  height: 22px;
-  top: -4px;
-  right: -7px;
+  width: 45px;
+  height: 34.7px;
+  top: -13px;
+  right: -14px;
   transform: rotate(18deg);
 }
 
-/* Mobile menu full-width Login button (rounded-xl) */
+/* Mobile drawer full-width Login button (~342x60, rounded-xl) */
 .hatMobile {
-  width: 39px;
-  height: 32px;
-  top: -13px;
-  right: -7px;
+  width: 54px;
+  height: 41.5px;
+  top: -18px;
+  right: -13px;
   transform: rotate(10deg);
 }
 
@@ -48,9 +96,11 @@
 }
 
 .hatLight {
-  filter: drop-shadow(0 2px 2.5px rgba(15, 23, 42, 0.3));
+  filter: drop-shadow(0 2px 2.5px rgba(15, 23, 42, 0.28))
+    drop-shadow(0 0.5px 1px rgba(15, 23, 42, 0.16));
 }
 
 .hatDark {
-  filter: drop-shadow(0 2px 3.5px rgba(0, 0, 0, 0.65));
+  filter: drop-shadow(0 1.5px 2.2px rgba(0, 0, 0, 0.42))
+    drop-shadow(0 0.5px 1px rgba(15, 23, 42, 0.24));
 }

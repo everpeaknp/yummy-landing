@@ -31,11 +31,11 @@ Open-license repositories reviewed during research (OpenClipart, OpenGameArt, Ke
 
 | Asset | Dimensions & Size | Description | Source & License |
 | --- | --- | --- | --- |
-| `public/christmas/santa-hat.webp` | 320×265 px (~20.9 KB, transparent WebP) | Selected Candidate A: realistic crimson red velvet Santa hat with fluffy white fur trim, natural folds, and right-tilted silhouette; tightly cropped (2 px anti-aliasing margin), chroma-key alpha-extracted and despilled for crisp high-DPI rendering. | Custom photorealistic render generated for Yummerever; project-owned / unrestricted commercial use. |
+| `public/christmas/santa-hat.webp` | 384×296 px (~28.2 KB, transparent WebP) | Refined studio photorealistic deep crimson plush velvet Santa hat with sculpted fabric folds, full closed-underside fluffy white faux-fur brim cuff naturally sloped to cradle a rounded button corner, and right-draping pom-pom tail; dual-model chroma-key alpha-extracted and despilled with zero green fringe for crisp high-DPI rendering in both light and dark modes. | Custom photorealistic render generated for Yummerever; project-owned / unrestricted commercial use. |
 
 ## Phase 3 — Ambient Snowfall Dependencies
 
-No raster snow textures or external image assets are used for Phase 3; particles are procedurally rendered soft white circles via tsParticles v4.6.0.
+No external raster snow textures or third-party image assets are used for Phase 3. Snowflakes are 3 lightweight, custom inline 6-pointed crystalline SVG definitions (`components/christmas/snowflakeSprites.ts`, project-owned / unrestricted commercial use) in an icy sky-blue palette (`#BAE6FD`, `#7DD3FC`, `#E0F2FE`), pre-rasterized once to cached offscreen 64×64 sprites and rendered via tsParticles v4.6.0.
 
 | Package | Version | License | Purpose |
 | --- | --- | --- | --- |

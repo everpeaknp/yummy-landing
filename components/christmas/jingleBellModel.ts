@@ -104,7 +104,6 @@ export function createStudioGoldEnvironment(renderer: THREE.WebGLRenderer): {
   dispose: () => void
 } {
   const pmrem = new THREE.PMREMGenerator(renderer)
-  pmrem.compileEquirectangularShader()
 
   const envScene = new THREE.Scene()
   envScene.background = new THREE.Color('#7a5b28')

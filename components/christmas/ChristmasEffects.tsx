@@ -1,10 +1,13 @@
 'use client'
 
 import React from 'react'
+import { useTheme } from '@/hooks/useTheme'
 import { useChristmasMode } from './useChristmasMode'
 import { writeFestiveEnabled } from './config'
+import { activateChristmasTheme, restorePreChristmasTheme } from './christmasTheme'
 import { ChristmasSnowfall } from './ChristmasSnowfall'
 import { ChristmasBellCursor } from './ChristmasBellCursor'
+import { ChristmasFairyLights } from './ChristmasFairyLights'
 
 /**
  * Christmas festival effects & toggle controller.
@@ -14,11 +17,18 @@ import { ChristmasBellCursor } from './ChristmasBellCursor'
  */
 export function ChristmasEffects() {
   const { isMounted, isActive } = useChristmasMode()
+  const { theme, setTheme } = useTheme()
 
   if (!isMounted) return null
 
   const handleToggle = () => {
-    writeFestiveEnabled(!isActive)
+    const nextActive = !isActive
+    if (nextActive) {
+      activateChristmasTheme(theme, setTheme)
+    } else {
+      restorePreChristmasTheme(setTheme)
+    }
+    writeFestiveEnabled(nextActive)
   }
 
   if (!isActive) {
@@ -35,6 +45,7 @@ export function ChristmasEffects() {
 
   return (
     <>
+      <ChristmasFairyLights />
       <ChristmasSnowfall />
       <ChristmasBellCursor />
       <button

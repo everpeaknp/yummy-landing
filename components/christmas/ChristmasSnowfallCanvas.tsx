@@ -9,6 +9,7 @@ import {
   buildSnowfallOptions,
   detectViewportTier,
   initChristmasSnowfallEngine,
+  setSnowfallTheme,
   type ViewportTier,
 } from './snowfallConfig'
 import styles from './christmas-snowfall.module.css'
@@ -75,12 +76,18 @@ export default function ChristmasSnowfallCanvas({
     }
   }, [])
 
+  useEffect(() => {
+    if (themeMounted) {
+      setSnowfallTheme(isDark)
+    }
+  }, [isDark, themeMounted])
+
   const options = useMemo(
-    () => buildSnowfallOptions(isDark, tier, quality),
-    [isDark, tier, quality]
+    () => buildSnowfallOptions(tier, quality),
+    [tier, quality]
   )
 
-  // Stable callback ref so @tsparticles/react never reloads container on visibility change
+  // Stable callback ref so @tsparticles/react never reloads container on visibility or theme change
   const handleParticlesLoaded = useCallback((container?: Container) => {
     containerRef.current = container
     if (container && !container.destroyed && !isVisibleRef.current) {

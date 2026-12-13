@@ -15,22 +15,31 @@ export interface ChristmasLoginHatVisualProps {
 export default function ChristmasLoginHatVisual({ variant }: ChristmasLoginHatVisualProps) {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
+  const isMobile = variant === 'mobile'
 
   return (
-    <span
-      aria-hidden="true"
-      className={`${styles.hatAnchor} ${
-        variant === 'mobile' ? styles.hatMobile : styles.hatDesktop
-      }`}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/christmas/santa-hat.webp"
-        alt=""
-        draggable={false}
-        decoding="async"
-        className={`${styles.hatImage} ${isDark ? styles.hatDark : styles.hatLight}`}
+    <>
+      <span
+        aria-hidden="true"
+        className={`${styles.contactShadow} ${
+          isMobile ? styles.contactShadowMobile : styles.contactShadowDesktop
+        } ${isDark ? styles.contactShadowDark : styles.contactShadowLight}`}
       />
-    </span>
+      <span
+        aria-hidden="true"
+        className={`${styles.hatAnchor} ${isMobile ? styles.hatMobile : styles.hatDesktop}`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/christmas/santa-hat.webp"
+          alt=""
+          width={384}
+          height={296}
+          draggable={false}
+          decoding="async"
+          className={`${styles.hatImage} ${isDark ? styles.hatDark : styles.hatLight}`}
+        />
+      </span>
+    </>
   )
 }

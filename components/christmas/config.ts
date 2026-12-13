@@ -15,8 +15,15 @@ export type ChristmasDiagLayer = 'static' | 'snowfall' | 'bell'
 export function isDiagLayerAllowed(layer: ChristmasDiagLayer): boolean {
   if (typeof window === 'undefined') return true
   const mode = (window as unknown as { __XMAS_DIAG_MODE__?: string }).__XMAS_DIAG_MODE__
-  if (!mode || mode === 'all') return true
+  if (!mode || mode === 'all' || mode === 'all2d') return true
+  if (mode === 'snowfall2d') return layer === 'snowfall'
   return mode === layer
+}
+
+export function isDiagUse2DSnowfall(): boolean {
+  if (typeof window === 'undefined') return false
+  const mode = (window as unknown as { __XMAS_DIAG_MODE__?: string }).__XMAS_DIAG_MODE__
+  return mode === 'snowfall2d' || mode === 'all2d'
 }
 
 export function isDiagDashainOverride(): boolean {

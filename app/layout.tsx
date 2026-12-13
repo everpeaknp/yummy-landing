@@ -3,6 +3,7 @@ import { Inter, Outfit } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/contexts/ThemeContext'
 import { FestiveEffects } from '@/components/promo/FestiveEffects'
+import { getChristmasThemeInitScript } from '@/components/christmas/christmasTheme'
 
 // Font configuration
 const inter = Inter({
@@ -152,19 +153,8 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-// Inline script to prevent FOUC and set theme
-const themeScript = `
-  (function() {
-    try {
-      var theme = localStorage.getItem('theme');
-      if (theme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-    } catch (e) {}
-  })();
-`
+// Inline script to prevent FOUC and set theme (respects Christmas dark default & manual overrides)
+const themeScript = getChristmasThemeInitScript()
 
 // Removed tailwind inline script configuration.
 

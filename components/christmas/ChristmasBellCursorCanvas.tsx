@@ -173,15 +173,19 @@ export default function ChristmasBellCursorCanvas({
       bellRig.clapper.position.z = THREE.MathUtils.clamp((physics.rx - REST_ROTATION.rx) * 0.18, -0.12, 0.12)
     }
 
-    const switchToLightweightSprite = () => {
-      if (spriteMode || !renderer || !scene || !camera || !bellRig) return
+    const switchToLightweightSprite = (prebaked = false) => {
+      if (spriteMode) return
       try {
-        // Render one crisp resting frame of our exact 3D golden bell into a 2D sprite
-        bellRig.pivot.rotation.set(REST_ROTATION.rx, REST_ROTATION.ry, REST_ROTATION.rz)
-        bellRig.pivot.scale.setScalar(1)
-        renderer.render(scene, camera)
-        const dataUrl = canvas.toDataURL('image/png')
-        spriteImg.src = dataUrl
+        if (prebaked) {
+          spriteImg.src = '/christmas/jingle-bell-sprite.webp'
+        } else if (renderer && scene && camera && bellRig) {
+          bellRig.pivot.rotation.set(REST_ROTATION.rx, REST_ROTATION.ry, REST_ROTATION.rz)
+          bellRig.pivot.scale.setScalar(1)
+          renderer.render(scene, camera)
+          spriteImg.src = canvas.toDataURL('image/png')
+        } else {
+          spriteImg.src = '/christmas/jingle-bell-sprite.webp'
+        }
         spriteImg.style.display = 'block'
         canvas.style.display = 'none'
         spriteMode = true
@@ -218,7 +222,8 @@ export default function ChristmasBellCursorCanvas({
         return
       }
 
-      // Detect software rasterizer (SwiftShader / llvmpipe) to keep pointer tracking at 60 FPS
+      // Detect software rasterizer (SwiftShader / llvmpipe) BEFORE compiling PMREM/PBR shaders
+      // so weak/software-rendered environments avoid multi-second shader compilation freezes
       let isSoftwareGpu = false
       try {
         const dbg = gl.getExtension('WEBGL_debug_renderer_info')
@@ -231,7 +236,18 @@ export default function ChristmasBellCursorCanvas({
       }
 
       const preset = getChristmasQualityPreset()
-      const dpr = Math.min(window.devicePixelRatio || 1, isSoftwareGpu ? 2 : preset.bellMaxDpr)
+      const forceLiveWebGL =
+        (window as unknown as { __XMAS_FORCE_LIVE_WEBGL__?: boolean }).__XMAS_FORCE_LIVE_WEBGL__ ===
+        true
+      if (!forceLiveWebGL && (isSoftwareGpu || preset.useLightweightBellSprite)) {
+        r.dispose()
+        if (isSoftwareGpu) reportWebGLSoftwareRenderer()
+        initialized = true
+        switchToLightweightSprite(true)
+        return
+      }
+
+      const dpr = Math.min(window.devicePixelRatio || 1, preset.bellMaxDpr)
       r.setPixelRatio(dpr)
       r.setSize(CANVAS_SIZE, CANVAS_SIZE, false)
       r.setClearColor(0x000000, 0)
@@ -268,17 +284,6 @@ export default function ChristmasBellCursorCanvas({
 
       applyBellPose()
       r.render(sc, cam)
-
-      // On software GPUs or low quality profile, switch immediately to our pre-rendered
-      // 3D bell sprite (identical golden 3D appearance + damped spring physics at 60 FPS,
-      // 0 continuous WebGL draw calls).
-      const forceLiveWebGL =
-        (window as unknown as { __XMAS_FORCE_LIVE_WEBGL__?: boolean }).__XMAS_FORCE_LIVE_WEBGL__ ===
-        true
-      if (!forceLiveWebGL && (isSoftwareGpu || preset.useLightweightBellSprite)) {
-        if (isSoftwareGpu) reportWebGLSoftwareRenderer()
-        switchToLightweightSprite()
-      }
     }
 
     const renderCurrentPose = () => {
