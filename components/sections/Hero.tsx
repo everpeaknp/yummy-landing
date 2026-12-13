@@ -7,6 +7,7 @@ import PaperPlaneButton from '@/components/ui/PaperPlaneButton'
 import { useHeroData, type HeroData } from '@/lib/api'
 import { InlineHTMLContent } from '@/components/ui/HTMLContent'
 import { Icon } from '@/components/ui/Icon'
+import { SnowCappedButton } from '@/components/christmas'
 
 // Fallback data matching current UI exactly
 const fallbackData: Partial<HeroData> = {
@@ -108,11 +109,13 @@ export function Hero() {
       {/* CTA Buttons */}
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
         {primaryButton && (
-          <PaperPlaneButton
-            href={primaryButton.href}
-            text={primaryButton.text}
-            successText={primaryButton.successText || 'Launching...'}
-          />
+          <SnowCappedButton variant={1} capHeight={23} bleedX={0} liftRatio={0.6}>
+            <PaperPlaneButton
+              href={primaryButton.href}
+              text={primaryButton.text}
+              successText={primaryButton.successText || 'Launching...'}
+            />
+          </SnowCappedButton>
         )}
 
         {secondaryButton && (

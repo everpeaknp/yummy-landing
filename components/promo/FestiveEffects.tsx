@@ -1,6 +1,13 @@
 'use client'
 
 import React, { useEffect, useRef, useState } from 'react'
+import dynamic from 'next/dynamic'
+import { CHRISTMAS_THEME_ACTIVE, isDiagDashainOverride } from '@/components/christmas/config'
+
+const ChristmasEffects = dynamic(
+  () => import('@/components/christmas/ChristmasEffects').then((m) => m.ChristmasEffects),
+  { ssr: false }
+)
 
 interface Particle {
   x: number
@@ -61,6 +68,13 @@ const KITE_PAIRS = [
  * 4. Celebratory confetti sprinkles
  */
 export function FestiveEffects() {
+  if (CHRISTMAS_THEME_ACTIVE && !isDiagDashainOverride()) {
+    return <ChristmasEffects />
+  }
+  return <DashainFestiveEffects />
+}
+
+function DashainFestiveEffects() {
   const [isMounted, setIsMounted] = useState(false)
   const [enabled, setEnabled] = useState(true)
 

@@ -9,6 +9,7 @@ import { useTheme } from '@/hooks/useTheme'
 import { siteConfig } from '@/lib/constants'
 import { getNavbar, type NavbarData, type NavItem, useRefetchOnFocus } from '@/lib/api'
 import { Icon } from '@/components/ui/Icon'
+import { ChristmasLoginHat, NavbarSnowOverlay } from '@/components/christmas'
 
 const fallbackData: Partial<NavbarData> = {
   logo: {
@@ -196,19 +197,21 @@ export function Navbar() {
 
             {/* Login Button */}
             {loginBtn.visible !== false && (
-              <Link
-                href={loginBtn.href}
-                target="_blank"
-                className="px-6 py-2.5 rounded-full font-bold text-sm hover:opacity-90 transition-opacity"
-                style={{
-                  backgroundColor: isDark
-                    ? loginBtn.darkBackground || '#ffffff'
-                    : loginBtn.lightBackground || '#0f172a',
-                  color: isDark ? loginBtn.darkText || '#0f172a' : loginBtn.lightText || '#ffffff',
-                }}
-              >
-                {loginBtn.text}
-              </Link>
+              <ChristmasLoginHat variant="desktop">
+                <Link
+                  href={loginBtn.href}
+                  target="_blank"
+                  className="px-6 py-2.5 rounded-full font-bold text-sm hover:opacity-90 transition-opacity"
+                  style={{
+                    backgroundColor: isDark
+                      ? loginBtn.darkBackground || '#ffffff'
+                      : loginBtn.lightBackground || '#0f172a',
+                    color: isDark ? loginBtn.darkText || '#0f172a' : loginBtn.lightText || '#ffffff',
+                  }}
+                >
+                  {loginBtn.text}
+                </Link>
+              </ChristmasLoginHat>
             )}
           </div>
 
@@ -223,6 +226,7 @@ export function Navbar() {
             </button>
           </div>
         </div>
+        <NavbarSnowOverlay isDark={isDark} />
       </nav>
 
       {/* Mobile Menu Overlay */}
@@ -270,19 +274,21 @@ export function Navbar() {
                 </button>
               </div>
 
-              <Link
-                href={loginBtn.href}
-                target="_blank"
-                className="mt-auto w-full py-4 text-center rounded-xl font-bold text-lg"
-                style={{
-                  backgroundColor: isDark
-                    ? loginBtn.darkBackground || '#ffffff'
-                    : loginBtn.lightBackground || '#0f172a',
-                  color: isDark ? loginBtn.darkText || '#0f172a' : loginBtn.lightText || '#ffffff',
-                }}
-              >
-                Login to Dashboard
-              </Link>
+              <ChristmasLoginHat variant="mobile">
+                <Link
+                  href={loginBtn.href}
+                  target="_blank"
+                  className="mt-auto block w-full py-4 text-center rounded-xl font-bold text-lg"
+                  style={{
+                    backgroundColor: isDark
+                      ? loginBtn.darkBackground || '#ffffff'
+                      : loginBtn.lightBackground || '#0f172a',
+                    color: isDark ? loginBtn.darkText || '#0f172a' : loginBtn.lightText || '#ffffff',
+                  }}
+                >
+                  Login to Dashboard
+                </Link>
+              </ChristmasLoginHat>
             </div>
           </motion.div>
         )}
